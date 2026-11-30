@@ -55,8 +55,11 @@ def load_routing_data(conn) -> pd.DataFrame:
         cur.execute(sql)
         cols = [d.name for d in cur.description]
         df = pd.DataFrame(cur.fetchall(), columns=cols)
-    # keep only questions where BOTH variants ran (a complete counterfactual pair)
-    df = df.dropna(subset=["cheap_correct", "strong_correct"]).reset_index(drop=True)
+    # keep only questions where BOTH variants ran (a complete counterfactual pair), in a
+    # fixed order: the seeded draws pick rows by position, so the numbers must not depend
+    # on the order the database happens to return them in
+    df = (df.dropna(subset=["cheap_correct", "strong_correct"])
+            .sort_values("question_id").reset_index(drop=True))
     for c in ("cheap_correct", "strong_correct"):
         df[c] = df[c].astype(int)
     for c in ("cheap_cost", "strong_cost"):

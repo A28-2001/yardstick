@@ -7,7 +7,8 @@ log. If that project can still be restored, prefer it, since it keeps the raw mo
 output this cannot recover. Otherwise this reconstructs the database from two
 surviving sources,
 
-  data/questions.json     the 150 validated questions, every column, exact
+  data/questions.json     the 150 validated questions, every column, exact (not
+                          committed: sample_and_validate.py writes it from Spider)
   docs/data/runs.json     the 600 graded runs as exported for the site
 
 and regenerates everything downstream of the model call with the real pipeline code.
@@ -175,6 +176,9 @@ def main() -> int:
     ap.add_argument("--force", action="store_true", help="drop the tables and rebuild")
     args = ap.parse_args()
 
+    if not QUESTIONS.exists():
+        raise SystemExit("data/questions.json is missing. Run download_data.py, "
+                         "sample_and_validate.py and make_db_copies.py first.")
     url = require("DATABASE_URL")
     with psycopg.connect(url) as conn:
         prepare(conn, args.force)

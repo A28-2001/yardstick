@@ -44,7 +44,8 @@ def load(cur, tier=None):
 
 
 def paired(sm, tier, va, vb):
-    qs = [q for q in sm[tier] if va in sm[tier][q] and vb in sm[tier][q]]
+    # sorted: the bootstrap resamples by position, so the order has to be fixed
+    qs = sorted(q for q in sm[tier] if va in sm[tier][q] and vb in sm[tier][q])
     return [sm[tier][q][va] for q in qs], [sm[tier][q][vb] for q in qs]
 
 
@@ -76,7 +77,7 @@ def main() -> int:
         show("prompt effect on 70B    (V4 vs V3)", sm, tier, "V3", "V4")
 
         # interaction (needs all 4 on the same questions)
-        qs = [q for q in sm[tier] if all(v in sm[tier][q] for v in ("V1", "V2", "V3", "V4"))]
+        qs = sorted(q for q in sm[tier] if all(v in sm[tier][q] for v in ("V1", "V2", "V3", "V4")))
         if qs:
             v = {k: [sm[tier][q][k] for q in qs] for k in ("V1", "V2", "V3", "V4")}
             pt, lo, hi = stats.diff_in_diff(v["V1"], v["V2"], v["V3"], v["V4"])

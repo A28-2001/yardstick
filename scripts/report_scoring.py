@@ -42,7 +42,7 @@ def main() -> int:
             FROM runs r JOIN executions e ON e.run_id = r.run_id
             WHERE r.replicate = 1 AND r.error_message IS NULL AND e.error_type IS NOT NULL
             GROUP BY r.variant_id, e.error_type
-            ORDER BY r.variant_id, count(*) DESC""")
+            ORDER BY r.variant_id, count(*) DESC, e.error_type""")
         taxo = cur.fetchall()
 
     print("Accuracy, silent-failure rate, and set/exact gap (per variant × tier)")

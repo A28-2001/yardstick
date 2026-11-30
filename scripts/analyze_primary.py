@@ -91,7 +91,8 @@ def main() -> int:
     print("PRIMARY: few-shot lift V2 vs V1 (McNemar exact, paired), by tier\n")
     results, pvals = [], []
     for tier in tiers_present:
-        qs = [q for q in data[tier] if "V1" in data[tier][q] and "V2" in data[tier][q]]
+        # sorted: the bootstrap resamples by position, so the order has to be fixed
+        qs = sorted(q for q in data[tier] if "V1" in data[tier][q] and "V2" in data[tier][q])
         a = [data[tier][q]["V1"] for q in qs]   # control
         b = [data[tier][q]["V2"] for q in qs]   # treatment
         res = stats.compare_paired(a, b)

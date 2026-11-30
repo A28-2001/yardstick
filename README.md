@@ -439,8 +439,8 @@ Then, in order:
 
 ```bash
 python scripts/download_data.py        # Spider bundle (~206 MB, not committed)
-python scripts/make_db_copies.py       # read-only working copies
 python scripts/sample_and_validate.py  # sample 150 + validate every gold query
+python scripts/make_db_copies.py       # read-only working copies of the sampled databases
 python scripts/load_questions.py       # -> Supabase
 python scripts/select_fewshot.py       # held-out few-shot examples
 
@@ -455,6 +455,15 @@ python scripts/simulate_routing.py     # RQ2
 python scripts/analyze_calibration.py  # RQ3
 python scripts/export_results.py       # -> results/*.csv
 ```
+
+**The models have left Groq's free tier.** On August 16, 2026 Groq stopped serving both models
+to free and developer accounts ([Groq's deprecations page](https://console.groq.com/docs/deprecations)),
+so `run_experiment.py` can't be rerun there as written. The 600 graded runs are saved in
+`docs/data/runs.json`. To work from them, run `python scripts/rebuild_db.py` after
+`make_db_copies.py`, then the analysis scripts from `analyze_primary.py` on. Rows are sorted
+before any seeded draw, so a rerun gives the same numbers on any database. Of the 11 tables in
+`results/`, 7 come out identical, including the pre-registered one;
+[`results/README.md`](results/README.md) says why the other four differ.
 
 **Runtime and cost:** 680 successful generation calls (the 600-cell matrix + 80 extra pilot
 replicates). **$0 actual** (Groq free tier); list-price equivalent **$0.19** total, of which

@@ -105,6 +105,7 @@ python scripts/rebuild_db.py
 python scripts/analyze_supplementary.py
 ```
 
-`rebuild_db.py` restores the results database from the committed files. The original
+`rebuild_db.py` restores the results database from `docs/data/runs.json`, plus the question
+file and database copies made by the first three steps in the README. The original
 hosted database is no longer available; see that script for what it can and cannot
-recover.
+recover. [results/README.md](results/README.md) lists which tables a rerun reproduces exactly.

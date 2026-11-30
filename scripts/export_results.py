@@ -116,7 +116,8 @@ def main() -> int:
                for v, n, a, ne, ns, mc, cw in summary])
 
     def paired(tier, va, vb):
-        qs = [q for q in sm[tier] if va in sm[tier][q] and vb in sm[tier][q]]
+        # sorted: the bootstrap resamples by position, so the order has to be fixed
+        qs = sorted(q for q in sm[tier] if va in sm[tier][q] and vb in sm[tier][q])
         return [sm[tier][q][va] for q in qs], [sm[tier][q][vb] for q in qs]
 
     # 4. primary_analysis (V2 vs V1) with BH
@@ -163,7 +164,7 @@ def main() -> int:
     for tier in TIERS:
         if tier not in sm:
             continue
-        qs = [q for q in sm[tier] if all(v in sm[tier][q] for v in VARIANTS)]
+        qs = sorted(q for q in sm[tier] if all(v in sm[tier][q] for v in VARIANTS))
         if not qs:
             continue
         v = {k: [sm[tier][q][k] for q in qs] for k in VARIANTS}

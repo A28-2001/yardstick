@@ -58,7 +58,7 @@ def main() -> int:
     def top_k(p):
         m = np.zeros(n, bool)
         if k:
-            m[np.argsort(-p)[:k]] = True
+            m[np.argsort(-p, kind="stable")[:k]] = True   # ties break by row order, on any machine
         return m
     random_pol = np.zeros(n, bool)
     random_pol[rng.choice(n, size=k, replace=False)] = True

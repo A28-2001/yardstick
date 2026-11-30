@@ -38,10 +38,10 @@ psycopg[binary]==3.2.3
 
 # --- Config & environment ---
 PyYAML==6.0.2
-python-dotenv==1.0.1
+python-dotenv==1.2.4
 
 # --- Data acquisition (Spider bundle lives on Google Drive) ---
-gdown==5.2.0
+gdown==5.2.2
 
 # --- Only for the official Spider scorer cross-check (process_sql tokenizer) ---
-nltk==3.9.1
+nltk==3.10.4

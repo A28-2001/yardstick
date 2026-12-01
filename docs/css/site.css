@@ -34,6 +34,7 @@ button{font-family:var(--sans)}
 
 .cta{margin:0;display:flex}
 .b1{padding:clamp(11px,1.8vh,15px) 28px;border-radius:6px;background:var(--acc);color:var(--on-acc);text-decoration:none;font-size:var(--t2);font-weight:600;line-height:1.2}
+.b1:hover{background:color-mix(in srgb,var(--acc) 86%,var(--ink))}
 .down{align-self:center;padding:4px 12px;line-height:0}
 .down path{fill:none;stroke:var(--mid);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 

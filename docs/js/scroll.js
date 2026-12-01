@@ -16,7 +16,7 @@ export function observeSteps(scrolly, onStep) {
   const check = () => {
     // On a phone the graphic pins to the top half, so the line sits lower, where the
     // step text is visible below the graphic.
-    const line = innerHeight * (isPhone() ? 0.78 : 0.55);
+    const line = innerHeight * (isPhone() ? 0.7 : 0.55);
     let n = 1;
     for (const st of steps) if (st.getBoundingClientRect().top <= line) n = Number(st.dataset.step);
     if (n === current) return;

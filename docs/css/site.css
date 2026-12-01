@@ -88,7 +88,7 @@ button{font-family:var(--sans)}
 
 /* scrolly: a pinned picture beside one short line at a time */
 .scrolly{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
-.graphic{position:sticky;top:10vh;order:2}
+.graphic{position:sticky;top:clamp(12px,9vh,90px);order:2}
 .steps{order:1;padding-bottom:16vh}
 .stp{min-height:44vh;display:flex;align-items:center}
 .stp:first-child{min-height:30vh}
@@ -114,7 +114,7 @@ button{font-family:var(--sans)}
 .four b{display:block;font:600 var(--t2)/1.2 var(--serif);color:var(--ink)}
 .four .w b{color:var(--bad)}
 
-.dots svg{width:100%;height:auto;display:block;overflow:visible}
+.dots svg{width:100%;height:auto;max-height:74vh;display:block;overflow:visible}
 .dots circle{fill:var(--dot);stroke:none;transition:transform .9s cubic-bezier(.4,0,.2,1),fill .5s,opacity .5s}
 .dots circle.w{fill:var(--bad)}
 .dots circle.w.hollow{fill:transparent;stroke:var(--bad);stroke-width:1.4}
@@ -235,6 +235,9 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:24px;padding
 .flinks a{font-weight:600;text-decoration:none}
 .fnote{font-size:var(--t4);color:var(--mid);margin:0}
 
+/* short windows: show the question and the current row only, so nothing falls off screen */
+@media (max-height:700px){.qcard .row[data-show]:not(.cur){display:none}}
+
 /* ------------------------------------------------------------ phone */
 @media (max-width:820px){
   .wrap{padding:0 16px}
@@ -253,6 +256,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:24px;padding
   .chead{margin-bottom:22px} .chead .num{font-size:110px;top:-50px}
   .scrolly{display:block}
   .graphic{top:0;z-index:3;background:var(--paper);padding:10px 0 12px;max-height:54vh;overflow:hidden;box-shadow:0 10px 12px -10px rgba(0,0,0,.25)}
+  [data-story="one"] .graphic{height:min(256px,46vh)}
   .steps{position:relative;z-index:1;padding-bottom:18vh}
   .stp{min-height:46vh;align-items:flex-start} .stp:first-child{min-height:54vh}
   .stp .in{max-width:none}

@@ -36,12 +36,22 @@ test("links and buttons go somewhere", () => {
   }
 });
 
+// New text with an old cached style or script would look broken, so all carry one stamp.
+test("styles and scripts share one version stamp", () => {
+  const html = read("docs/index.html");
+  const stamps = new Set([...html.matchAll(/\.(?:css|js)\?v=(\d+)"/g)].map((m) => m[1]));
+  assert.equal(stamps.size, 1, [...stamps].join());
+  assert.ok(!/(?:href|src)="(?:css|js)\/[^"?]+"/.test(html), "a style or script has no stamp");
+  const map = JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
+  const mods = readdirSync(new URL("docs/js/", root)).filter((f) => f.endsWith(".js") && f !== "main.js");
+  assert.deepEqual(Object.keys(map).sort(), mods.map((f) => "./js/" + f).sort());
+});
+
 // The first screen is meant to be read in seconds. This stops words creeping back.
 test("first screen stays within its word budget", () => {
   const html = read("docs/index.html");
   const first = html.slice(html.indexOf('<header class="hero">'), html.indexOf("</header>"))
-    .replace(/<(p|span)[^>]*class="(?:[^"]* )?o(?: [^"]*)?"[^>]*>(?:<b[^>]*>|<\/b>|<span[^>]*>[^<]*<\/span>|[^<])*<\/\1>/g, " ")
     .replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/&[a-z]+;/g, " ");
   const words = first.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
-  assert.ok(words <= 160, `first screen has ${words} words`);
+  assert.ok(words <= 60, `first screen has ${words} words`);
 });

@@ -46,3 +46,17 @@ export function parallax() {
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(frame); } }, { passive: true });
   frame();
 }
+
+// The bar under the first screen: it starts all red, then the caught part fills in as it
+// scrolls into view. Without this script, or with reduced motion, it is simply drawn.
+export function revealResult() {
+  const el = document.querySelector(".result");
+  if (reducedMotion() || el.getBoundingClientRect().top < innerHeight * 0.75) return;
+  el.classList.add("wait");
+  const check = () => {
+    if (el.getBoundingClientRect().top > innerHeight * 0.75) return;
+    el.classList.remove("wait");
+    removeEventListener("scroll", check);
+  };
+  addEventListener("scroll", check, { passive: true });
+}

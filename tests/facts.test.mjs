@@ -43,9 +43,14 @@ test("the bar is drawn to the data", () => {
   assert.equal(bar[1], `Of the ${facts.noWarning} wrong answers with no warning, comparing caught ${widths[0]} and missed ${widths[1]}.`);
 });
 
-test('"caught 9 in 10 of those" in the headline', () => {
+test("the two sentences on the first screen hold", () => {
+  const html = read("docs/index.html");
+  assert.ok(html.includes("Most of the AI's mistakes came with no warning."));
+  assert.ok(facts.noWarning / facts.wrong > 0.75, "most mistakes came with no warning");
+  // "those" is the mistakes with no warning (77 of 84), not all mistakes (87 of 104)
+  assert.ok(html.includes("Comparing four answers caught 9 in 10 of those."));
   const share = facts.caughtNoWarning / facts.noWarning;
-  assert.ok(share >= 0.9 && share < 0.95, String(share));
+  assert.ok(share >= 0.9 && share < 0.95, "caught 9 in 10 of those: " + share);
 });
 
 test("every fact appears in CLAIMS.md", () => {

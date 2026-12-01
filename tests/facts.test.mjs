@@ -35,17 +35,12 @@ test('"about half" of flagged answers were right', () => {
   assert.ok(share > 0.45 && share < 0.55, String(share));
 });
 
-test("the bars are drawn to the data", () => {
-  const html = read("docs/index.html");
-  const bars = [...html.matchAll(/<span class="rule[^"]*">([\s\S]*?)<\/span>\s*(?=<span class="bl"|<\/div>)/g)].map((m) => m[1]);
-  assert.equal(bars.length, 2);
-  for (const bar of bars) {
-    const widths = [...bar.matchAll(/--n:(\d+)/g)].map((m) => Number(m[1]));
-    assert.equal(widths.reduce((x, y) => x + y, 0), facts.wrong, "each bar adds up to every wrong answer");
-  }
-  const labelled = [...html.matchAll(/style="--n:(\d+)"><em><span data-fact="(\w+)">/g)];
-  assert.equal(labelled.length, 5);
-  for (const [, n, key] of labelled) assert.equal(Number(n), facts[key], key);
+test("the bar is drawn to the data", () => {
+  const bar = read("docs/index.html").match(/<div class="rule"[^>]*aria-label="([^"]*)">([\s\S]*?)<\/div>/);
+  const widths = [...bar[2].matchAll(/--n:(\d+)/g)].map((m) => Number(m[1]));
+  assert.deepEqual(widths, [facts.caughtNoWarning, facts.missedNoWarning]);
+  assert.equal(widths[0] + widths[1], facts.noWarning);
+  assert.equal(bar[1], `Of the ${facts.noWarning} wrong answers with no warning, comparing caught ${widths[0]} and missed ${widths[1]}.`);
 });
 
 test('"caught 9 in 10 of those" in the headline', () => {

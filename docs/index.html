@@ -31,39 +31,37 @@
 <header class="hero">
   <div class="bar">
     <p class="mark">Yardstick</p>
-    <p class="by"><span>How AI can mislead you about data.</span> <span>A personal study by <b>Aakash Mehta</b>, AI implementation engineer</span></p>
     <p class="lk"><a href="https://www.linkedin.com/in/aakash-mehta-4050491ba/">LinkedIn</a> <a href="https://github.com/A28-2001/yardstick">Code</a></p>
   </div>
 
   <div class="lead">
-    <h1><span>I had two AI models look up answers in databases.</span> <span>Most of their mistakes came with no warning.</span> <span class="k-good">Comparing four answers caught 9 in 10 of those.</span></h1>
+    <div>
+      <p class="by">A personal text-to-SQL study by <b>Aakash Mehta</b>, AI implementation engineer</p>
+      <h1><span>Two AI models answered data questions, two ways each.</span> <span>Most of their mistakes came with no warning.</span> <span class="k-good">Comparing the four answers caught 9 in 10 of those.</span></h1>
+    </div>
 
     <section class="ex" aria-labelledby="exq">
-      <p class="exl">One example, four AI answers</p>
+      <p class="exl">One example, from a test database</p>
       <p class="exq" id="exq">Which county has 2 or more big cinemas?</p>
       <ol class="answers">
-        <li><small>Small AI</small><b>County Clare</b><span><span data-fact="exV1">100%</span> sure</span></li>
-        <li class="odd"><small>Small AI + examples</small><b>County Wicklow<svg class="pen" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M104 4C50 2 5 12 4 31c-1 17 44 26 97 25 55-1 96-11 95-27C195 13 160 5 118 2"/></svg></b><span><span data-fact="exV2">95%</span> sure</span></li>
-        <li><small>Large AI</small><b>County Clare</b><span><span data-fact="exV3">100%</span> sure</span></li>
-        <li><small>Large AI + examples</small><b>County Clare</b><span><span data-fact="exV4">90%</span> sure</span></li>
+        <li><small>Small AI</small><b>County Clare</b><span><span data-fact="exV1">100%</span> sure, <i class="k-good">right</i></span></li>
+        <li class="odd"><small>Small AI, with examples</small><b>County Wicklow<svg class="pen" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M112 3C52-1 6 10 4 31c-2 17 43 26 97 25 55-1 96-11 95-27C195 12 152 4 108 3"/></svg></b><span><span data-fact="exV2">95%</span> sure, <i class="k-bad">wrong</i></span></li>
+        <li><small>Large AI</small><b>County Clare</b><span><span data-fact="exV3">100%</span> sure, <i class="k-good">right</i></span></li>
+        <li><small>Large AI, with examples</small><b>County Clare</b><span><span data-fact="exV4">90%</span> sure, <i class="k-good">right</i></span></li>
       </ol>
-      <p class="pennote">Wrong, yet <span data-fact="exV2">95%</span> sure: one cinema, counted three times.</p>
-      <p class="sig">One answer differs, so a person should check.</p>
+      <p class="pennote">Wicklow has one big cinema. The AI counted it three times.</p>
+      <p class="sig">One differs, so a person should check.</p>
     </section>
 
     <section aria-labelledby="say">
-      <p class="say" id="say"><span data-fact="wrong">104</span> wrong answers, out of <span data-fact="total">600</span></p>
-      <div class="bars" role="img" aria-label="Each answer alone: 84 wrong answers come with no warning, 20 with one. Four answers compared: 77 of the 84 are caught, 7 are missed, 20 come with a warning.">
-        <span class="bl">Each alone</span>
-        <span class="rule"><i class="r" style="--n:84"><em><span data-fact="noWarning">84</span> with no warning<span class="def"> (no error message, 90%+ sure)</span></em></i><i class="g" style="--n:20"><em><span data-fact="warned">20</span> warned</em></i></span>
-        <span class="bl">Four compared</span>
-        <span class="rule two"><i class="r" style="--n:7"><em><span data-fact="missedNoWarning">7</span><span class="wide"> missed</span></em></i><i class="f" style="--n:77"><em><span data-fact="caughtNoWarning">77</span> of <span data-fact="noWarning">84</span> caught</em></i><i class="g" style="--n:20"><em><span data-fact="warned">20</span> warned</em></i></span>
-      </div>
-      <p class="cost">Cost: <span data-fact="flaggedShare">28%</span> of answers flagged for checking. About half were right.</p>
+      <p class="say" id="say"><span data-fact="wrong">104</span> of <span data-fact="total">600</span> answers were wrong. <span data-fact="noWarning">84</span> gave no warning: no error message, 90%+ sure.</p>
+      <div class="rule" role="img" aria-label="Of the 84 wrong answers with no warning, comparing caught 77 and missed 7."><i class="f" style="--n:77"></i><i class="r" style="--n:7"></i><svg viewBox="0 0 84 30" preserveAspectRatio="none" aria-hidden="true"><path d="M1 0V9M2 0V9M3 0V9M4 0V9M5 0V9M6 0V9M7 0V9M8 0V9M9 0V9M10 0V9M11 0V9M12 0V16M13 0V9M14 0V9M15 0V9M16 0V9M17 0V9M18 0V9M19 0V9M20 0V9M21 0V9M22 0V9M23 0V9M24 0V16M25 0V9M26 0V9M27 0V9M28 0V9M29 0V9M30 0V9M31 0V9M32 0V9M33 0V9M34 0V9M35 0V9M36 0V16M37 0V9M38 0V9M39 0V9M40 0V9M41 0V9M42 0V9M43 0V9M44 0V9M45 0V9M46 0V9M47 0V9M48 0V16M49 0V9M50 0V9M51 0V9M52 0V9M53 0V9M54 0V9M55 0V9M56 0V9M57 0V9M58 0V9M59 0V9M60 0V16M61 0V9M62 0V9M63 0V9M64 0V9M65 0V9M66 0V9M67 0V9M68 0V9M69 0V9M70 0V9M71 0V9M72 0V16M73 0V9M74 0V9M75 0V9M76 0V9M77 0V9M78 0V9M79 0V9M80 0V9M81 0V9M82 0V9M83 0V9"/></svg></div>
+      <p class="tags"><span class="k-good"><span data-fact="caughtNoWarning">77</span> caught by comparing</span><span class="k-bad"><span data-fact="missedNoWarning">7</span> missed</span></p>
+      <p class="cost">The catch: <span data-fact="flaggedShare">28%</span> of answers get flagged, and about half of those are right.</p>
     </section>
 
     <div class="cta">
-      <a class="b1" href="#quiz-panel">Spot the wrong answer<small>6 real examples, 1 minute</small></a>
+      <a class="b1" href="#quiz-panel">Spot the wrong answer<small>Quiz: 6 rounds, 1 minute</small></a>
       <a class="b2" href="#method">How it was tested<small>2 Llama models, <span data-fact="total">600</span> answers</small></a>
     </div>
   </div>

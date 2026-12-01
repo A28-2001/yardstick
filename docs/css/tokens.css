@@ -13,13 +13,13 @@
 :root{
   --paper:#f7f6f2; --panel:#ffffff; --ink:#17191c; --mid:#4a4f56; --line:#dcd9d1;
   --acc:#1d5ea8; --on-acc:#ffffff; --bad:#c0392b; --good:#1f7a4d; --dot:#b9b6ad;
-  --caught:#93c9ab; --on-caught:#10231a; --on-bad:#ffffff;
+  --caught:#93c9ab;
   --band:#17191c; --band-ink:#eeede8; --band-mid:#b9bcc0;
   --serif:"Source Serif 4",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   /* display sizes: page headline, the example question, its four answers. They follow
      window height too, so the first screen fits short windows. Then one-line statements. */
-  --d1:clamp(1.42rem,min(3.7vw,5.7vh),2.65rem);
+  --d1:clamp(1.36rem,min(3.5vw,5.3vh),2.5rem);
   --d2:clamp(1.05rem,min(2.4vw,3.9vh),1.55rem);
   --d3:clamp(.95rem,min(2.1vw,3.4vh),1.45rem);
   --t0:clamp(1.2rem,.95rem + 1.1vw,1.75rem);
@@ -34,7 +34,7 @@
   :root:not([data-theme="light"]){
     --paper:#121416; --panel:#1b1e21; --ink:#eeede8; --mid:#b9bcc0; --line:#30343a;
     --acc:#7ab0ee; --on-acc:#121416; --bad:#f07a6b; --good:#5cc48d; --dot:#4a4f56;
-    --caught:#2c6a4a; --on-caught:#eeede8; --on-bad:#121416;
+    --caught:#2c6a4a;
     --band:#0a0b0c; --band-ink:#eeede8; --band-mid:#b9bcc0;
    
   }

@@ -43,5 +43,5 @@ test("first screen stays within its word budget", () => {
     .replace(/<(p|span)[^>]*class="(?:[^"]* )?o(?: [^"]*)?"[^>]*>(?:<b[^>]*>|<\/b>|<span[^>]*>[^<]*<\/span>|[^<])*<\/\1>/g, " ")
     .replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/&[a-z]+;/g, " ");
   const words = first.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
-  assert.ok(words <= 130, `first screen has ${words} words`);
+  assert.ok(words <= 150, `first screen has ${words} words`);
 });

@@ -13,13 +13,15 @@
 :root{
   --paper:#f7f6f2; --panel:#ffffff; --ink:#17191c; --mid:#4a4f56; --soft:#5f646b; --line:#dcd9d1;
   --acc:#1d5ea8; --on-acc:#ffffff; --bad:#c0392b; --good:#1f7a4d; --dot:#b9b6ad;
+  --flag:#a3abb4; --on-flag:#17191c; --on-bad:#ffffff;
   --band:#17191c; --band-ink:#eeede8; --band-mid:#b9bcc0;
   --serif:"Source Serif 4",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  /* display sizes: page headline, the four answers, one-line statements. The first two
-     follow window height too, so the first screen fits short windows. */
-  --d1:clamp(1.55rem,min(4.4vw,7vh),3.1rem);
-  --d2:clamp(1.2rem,min(6vw,10.4vh),5rem);
+  /* display sizes: page headline, the example question, its four answers. They follow
+     window height too, so the first screen fits short windows. Then one-line statements. */
+  --d1:clamp(1.42rem,min(3.7vw,5.7vh),2.65rem);
+  --d2:clamp(1.08rem,min(2.8vw,4.5vh),1.85rem);
+  --d3:clamp(.95rem,min(2.2vw,3.6vh),1.55rem);
   --t0:clamp(1.2rem,.95rem + 1.1vw,1.75rem);
   /* four text sizes */
   --t1:clamp(1.35rem,.8rem + 2.6vw,2.75rem);   /* headlines and big numbers */
@@ -32,6 +34,7 @@
   :root:not([data-theme="light"]){
     --paper:#121416; --panel:#1b1e21; --ink:#eeede8; --mid:#b9bcc0; --soft:#9a9ea3; --line:#30343a;
     --acc:#7ab0ee; --on-acc:#121416; --bad:#f07a6b; --good:#5cc48d; --dot:#4a4f56;
+    --flag:#59626d; --on-flag:#eeede8; --on-bad:#121416;
     --band:#0a0b0c; --band-ink:#eeede8; --band-mid:#b9bcc0;
     --shadow:0 10px 28px -18px rgba(0,0,0,.6);
   }

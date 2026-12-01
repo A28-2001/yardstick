@@ -23,7 +23,6 @@
 <link rel="preload" href="fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/site.css">
-<script type="module" src="js/hero.js"></script>
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -32,46 +31,39 @@
 <header class="hero">
   <div class="bar">
     <p class="mark">Yardstick</p>
-    <p class="by">By <b>Aakash Mehta</b>, AI implementation engineer</p>
+    <p class="by">A personal study by <b>Aakash Mehta</b>, AI implementation engineer</p>
     <p class="lk"><a href="https://www.linkedin.com/in/aakash-mehta-4050491ba/">LinkedIn</a> <a href="https://github.com/A28-2001/yardstick">Code</a></p>
   </div>
 
   <div class="lead">
-    <h1><span class="h1a">I tested AI on database questions.</span> <span class="h1b">Most of its mistakes came with no warning.</span></h1>
+    <h1><span>I had two AI models look up answers in databases.</span> <span>Most of their mistakes came with no warning.</span> <span class="k-good">Asking four ways caught 9 in 10 of those.</span></h1>
 
     <section class="ex" aria-labelledby="exq">
-      <div class="exh">
-        <p class="exl"><span class="f">One question, four AI answers</span><span class="o">One question, one AI answer</span></p>
-        <p class="exq" id="exq">Which locations have 2 or more cinemas with capacity over 300?</p>
-        <div class="tgl" role="group" aria-label="How many times to ask">
-          <button type="button" data-ask="once" aria-pressed="false">Ask once</button><button type="button" data-ask="four" aria-pressed="true">Ask four ways</button>
-        </div>
-      </div>
+      <p class="exl">One question, asked four ways</p>
+      <p class="exq" id="exq">Which county has 2 or more big cinemas?</p>
       <ol class="answers">
-        <li><b>Clare</b><span><span data-fact="exV1">100%</span> sure</span></li>
-        <li class="odd"><b>Wicklow</b><span><span data-fact="exV2">95%</span> sure</span></li>
-        <li><b>Clare</b><span><span data-fact="exV3">100%</span> sure</span></li>
-        <li><b>Clare</b><span><span data-fact="exV4">90%</span> sure</span></li>
+        <li><small>Small model</small><b>County Clare</b><span><span data-fact="exV1">100%</span> sure</span></li>
+        <li class="odd"><small>Small, with examples</small><b>County Wicklow<svg class="pen" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M128 3C64-1 8 8 4 30c-4 19 44 27 96 26 58-1 98-9 96-28C194 12 150 3 96 5"/></svg></b><span><span data-fact="exV2">95%</span> sure</span></li>
+        <li><small>Large model</small><b>County Clare</b><span><span data-fact="exV3">100%</span> sure</span></li>
+        <li><small>Large, with examples</small><b>County Clare</b><span><span data-fact="exV4">90%</span> sure</span></li>
       </ol>
-      <div class="notes" aria-live="polite">
-        <p class="whyx f">Wrong, yet no error. Wicklow has one cinema, counted three times.</p>
-        <p class="sig f">The answers disagree. That is the warning.</p>
-        <p class="whyx o">No error. <span data-fact="exV2">95%</span> sure. No warning.</p>
-      </div>
+      <p class="pennote">Wrong: Wicklow has one cinema, counted three times. Clare is right.</p>
+      <p class="sig">The four disagree, so it is flagged for a check.</p>
     </section>
 
-    <section class="meas" aria-label="The result">
-      <p class="say f"><b class="k-bad"><span data-fact="noWarning">84</span></b> of <span data-fact="wrong">104</span> wrong answers came with no warning. Comparing caught <b class="k-good"><span data-fact="caughtNoWarning">77</span></b> of them.</p>
-      <p class="say o"><b class="k-bad"><span data-fact="noWarning">84</span></b> of <span data-fact="wrong">104</span> wrong answers came like this, with no warning.</p>
-      <div class="rule" role="img" aria-label="A yardstick of 104 wrong answers: 77 came with no warning and were caught, 7 came with no warning and were missed, 20 had an error or under 90% confidence." style="--caught:77;--nowarn:84;--wrong:104">
-        <i class="nw"></i><i class="c"></i>
-        <svg viewBox="0 0 104 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0V20M1 0V8M2 0V8M3 0V8M4 0V8M5 0V13M6 0V8M7 0V8M8 0V8M9 0V8M10 0V20M11 0V8M12 0V8M13 0V8M14 0V8M15 0V13M16 0V8M17 0V8M18 0V8M19 0V8M20 0V20M21 0V8M22 0V8M23 0V8M24 0V8M25 0V13M26 0V8M27 0V8M28 0V8M29 0V8M30 0V20M31 0V8M32 0V8M33 0V8M34 0V8M35 0V13M36 0V8M37 0V8M38 0V8M39 0V8M40 0V20M41 0V8M42 0V8M43 0V8M44 0V8M45 0V13M46 0V8M47 0V8M48 0V8M49 0V8M50 0V20M51 0V8M52 0V8M53 0V8M54 0V8M55 0V13M56 0V8M57 0V8M58 0V8M59 0V8M60 0V20M61 0V8M62 0V8M63 0V8M64 0V8M65 0V13M66 0V8M67 0V8M68 0V8M69 0V8M70 0V20M71 0V8M72 0V8M73 0V8M74 0V8M75 0V13M76 0V8M77 0V8M78 0V8M79 0V8M80 0V20M81 0V8M82 0V8M83 0V8M84 0V8M85 0V13M86 0V8M87 0V8M88 0V8M89 0V8M90 0V20M91 0V8M92 0V8M93 0V8M94 0V8M95 0V13M96 0V8M97 0V8M98 0V8M99 0V8M100 0V20M101 0V8M102 0V8M103 0V8M104 0V8"/></svg>
+    <section class="meas" aria-label="The result, over all wrong answers">
+      <div class="bars" role="img" aria-label="Of 104 wrong answers out of 600: asking once, 84 come with no warning and 20 with one. Asking four ways and comparing, 77 of the 84 are flagged and 7 still come with no warning.">
+        <span class="bl">Ask once</span>
+        <span class="rule"><i class="r" style="--n:84"><em><span data-fact="noWarning">84</span> with no warning (no error, 90%+ sure)</em></i><i class="g" style="--n:20"><em><span data-fact="warned">20</span> warned</em></i></span>
+        <span class="bl">Ask four ways</span>
+        <span class="rule two"><i class="r" style="--n:7"><em><span data-fact="missedNoWarning">7</span></em></i><i class="f" style="--n:77"><em><span data-fact="caughtNoWarning">77</span> flagged</em></i><i class="g" style="--n:20"></i></span>
+        <span class="axis"><svg viewBox="0 0 104 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0V16M1 0V6M2 0V6M3 0V6M4 0V6M5 0V6M6 0V6M7 0V6M8 0V6M9 0V6M10 0V11M11 0V6M12 0V6M13 0V6M14 0V6M15 0V6M16 0V6M17 0V6M18 0V6M19 0V6M20 0V16M21 0V6M22 0V6M23 0V6M24 0V6M25 0V6M26 0V6M27 0V6M28 0V6M29 0V6M30 0V11M31 0V6M32 0V6M33 0V6M34 0V6M35 0V6M36 0V6M37 0V6M38 0V6M39 0V6M40 0V16M41 0V6M42 0V6M43 0V6M44 0V6M45 0V6M46 0V6M47 0V6M48 0V6M49 0V6M50 0V11M51 0V6M52 0V6M53 0V6M54 0V6M55 0V6M56 0V6M57 0V6M58 0V6M59 0V6M60 0V16M61 0V6M62 0V6M63 0V6M64 0V6M65 0V6M66 0V6M67 0V6M68 0V6M69 0V6M70 0V11M71 0V6M72 0V6M73 0V6M74 0V6M75 0V6M76 0V6M77 0V6M78 0V6M79 0V6M80 0V16M81 0V6M82 0V6M83 0V6M84 0V6M85 0V6M86 0V6M87 0V6M88 0V6M89 0V6M90 0V11M91 0V6M92 0V6M93 0V6M94 0V6M95 0V6M96 0V6M97 0V6M98 0V6M99 0V6M100 0V16M101 0V6M102 0V6M103 0V6M104 0V6"/></svg><span><span data-fact="wrong">104</span> wrong answers, of <span data-fact="total">600</span></span></span>
       </div>
-      <p class="key"><span class="kc f"><span data-fact="caughtNoWarning">77</span> caught</span><span class="kb f"><span data-fact="missedNoWarning">7</span> missed</span><span class="kb o"><span data-fact="noWarning">84</span> no warning</span><span title="An error, or a stated confidence under 90%"><span data-fact="warned">20</span> gave a warning</span><span class="cost f">Cost: <span data-fact="flaggedShare">28%</span> flagged for a person, about half of them right.</span></p>
+      <p class="cost">The price: <span data-fact="flaggedShare">28%</span> of answers flagged, about half of them right.</p>
     </section>
 
     <div class="cta">
-      <a class="b1" href="#quiz-panel">Spot the wrong answer<small>6 queries, 1 minute</small></a>
+      <a class="b1" href="#quiz-panel">Now you try<small>6 SQL queries, 1 minute</small></a>
       <a class="b2" href="#method">How it was tested<small>2 Llama models, <span data-fact="total">600</span> answers</small></a>
     </div>
   </div>

@@ -11,7 +11,7 @@
 @font-face{font-family:"Source Serif 4";font-weight:600;font-style:normal;font-display:swap;src:url("../fonts/source-serif-4-600.woff2") format("woff2")}
 
 :root{
-  --paper:#f7f6f2; --panel:#ffffff; --ink:#17191c; --mid:#4a4f56; --soft:#5f646b; --line:#dcd9d1;
+  --paper:#f7f6f2; --panel:#ffffff; --ink:#17191c; --mid:#4a4f56; --line:#dcd9d1;
   --acc:#1d5ea8; --on-acc:#ffffff; --bad:#c0392b; --good:#1f7a4d; --dot:#b9b6ad;
   --caught:#93c9ab; --on-caught:#10231a; --on-bad:#ffffff;
   --band:#17191c; --band-ink:#eeede8; --band-mid:#b9bcc0;
@@ -28,14 +28,14 @@
   --t2:clamp(.9rem,.8rem + .55vw,1.2rem);       /* ledes, card questions */
   --t3:clamp(.85rem,.8rem + .25vw,1rem);       /* body */
   --t4:clamp(.72rem,.68rem + .15vw,.84rem);   /* labels, small print */
-  --radius:10px; --shadow:0 10px 28px -18px rgba(0,0,0,.22);
+  --radius:10px;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --paper:#121416; --panel:#1b1e21; --ink:#eeede8; --mid:#b9bcc0; --soft:#9a9ea3; --line:#30343a;
+    --paper:#121416; --panel:#1b1e21; --ink:#eeede8; --mid:#b9bcc0; --line:#30343a;
     --acc:#7ab0ee; --on-acc:#121416; --bad:#f07a6b; --good:#5cc48d; --dot:#4a4f56;
     --caught:#2c6a4a; --on-caught:#eeede8; --on-bad:#121416;
     --band:#0a0b0c; --band-ink:#eeede8; --band-mid:#b9bcc0;
-    --shadow:0 10px 28px -18px rgba(0,0,0,.6);
+   
   }
 }

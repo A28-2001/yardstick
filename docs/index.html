@@ -31,39 +31,39 @@
 <header class="hero">
   <div class="bar">
     <p class="mark">Yardstick</p>
-    <p class="by">A personal study by <b>Aakash Mehta</b>, AI implementation engineer</p>
+    <p class="by"><span>How AI can mislead you about data.</span> <span>A personal study by <b>Aakash Mehta</b>, AI implementation engineer</span></p>
     <p class="lk"><a href="https://www.linkedin.com/in/aakash-mehta-4050491ba/">LinkedIn</a> <a href="https://github.com/A28-2001/yardstick">Code</a></p>
   </div>
 
   <div class="lead">
-    <h1><span>I had two AI models look up answers in databases.</span> <span>Most of their mistakes came with no warning.</span> <span class="k-good">Asking four ways caught 9 in 10 of those.</span></h1>
+    <h1><span>I had two AI models look up answers in databases.</span> <span>Most of their mistakes came with no warning.</span> <span class="k-good">Comparing four answers caught 9 in 10 of those.</span></h1>
 
     <section class="ex" aria-labelledby="exq">
-      <p class="exl">One question, asked four ways</p>
+      <p class="exl">One example, four AI answers</p>
       <p class="exq" id="exq">Which county has 2 or more big cinemas?</p>
       <ol class="answers">
-        <li><small>Small model</small><b>County Clare</b><span><span data-fact="exV1">100%</span> sure</span></li>
-        <li class="odd"><small>Small, with examples</small><b>County Wicklow<svg class="pen" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M128 3C64-1 8 8 4 30c-4 19 44 27 96 26 58-1 98-9 96-28C194 12 150 3 96 5"/></svg></b><span><span data-fact="exV2">95%</span> sure</span></li>
-        <li><small>Large model</small><b>County Clare</b><span><span data-fact="exV3">100%</span> sure</span></li>
-        <li><small>Large, with examples</small><b>County Clare</b><span><span data-fact="exV4">90%</span> sure</span></li>
+        <li><small>Small AI</small><b>County Clare</b><span><span data-fact="exV1">100%</span> sure</span></li>
+        <li class="odd"><small>Small AI + examples</small><b>County Wicklow<svg class="pen" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M104 4C50 2 5 12 4 31c-1 17 44 26 97 25 55-1 96-11 95-27C195 13 160 5 118 2"/></svg></b><span><span data-fact="exV2">95%</span> sure</span></li>
+        <li><small>Large AI</small><b>County Clare</b><span><span data-fact="exV3">100%</span> sure</span></li>
+        <li><small>Large AI + examples</small><b>County Clare</b><span><span data-fact="exV4">90%</span> sure</span></li>
       </ol>
-      <p class="pennote">Wrong: Wicklow has one cinema, counted three times. Clare is right.</p>
-      <p class="sig">The four disagree, so it is flagged for a check.</p>
+      <p class="pennote">Wrong, yet <span data-fact="exV2">95%</span> sure: one cinema, counted three times.</p>
+      <p class="sig">One answer differs, so a person should check.</p>
     </section>
 
-    <section class="meas" aria-label="The result, over all wrong answers">
-      <div class="bars" role="img" aria-label="Of 104 wrong answers out of 600: asking once, 84 come with no warning and 20 with one. Asking four ways and comparing, 77 of the 84 are flagged and 7 still come with no warning.">
-        <span class="bl">Ask once</span>
-        <span class="rule"><i class="r" style="--n:84"><em><span data-fact="noWarning">84</span> with no warning (no error, 90%+ sure)</em></i><i class="g" style="--n:20"><em><span data-fact="warned">20</span> warned</em></i></span>
-        <span class="bl">Ask four ways</span>
-        <span class="rule two"><i class="r" style="--n:7"><em><span data-fact="missedNoWarning">7</span></em></i><i class="f" style="--n:77"><em><span data-fact="caughtNoWarning">77</span> flagged</em></i><i class="g" style="--n:20"></i></span>
-        <span class="axis"><svg viewBox="0 0 104 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0V16M1 0V6M2 0V6M3 0V6M4 0V6M5 0V6M6 0V6M7 0V6M8 0V6M9 0V6M10 0V11M11 0V6M12 0V6M13 0V6M14 0V6M15 0V6M16 0V6M17 0V6M18 0V6M19 0V6M20 0V16M21 0V6M22 0V6M23 0V6M24 0V6M25 0V6M26 0V6M27 0V6M28 0V6M29 0V6M30 0V11M31 0V6M32 0V6M33 0V6M34 0V6M35 0V6M36 0V6M37 0V6M38 0V6M39 0V6M40 0V16M41 0V6M42 0V6M43 0V6M44 0V6M45 0V6M46 0V6M47 0V6M48 0V6M49 0V6M50 0V11M51 0V6M52 0V6M53 0V6M54 0V6M55 0V6M56 0V6M57 0V6M58 0V6M59 0V6M60 0V16M61 0V6M62 0V6M63 0V6M64 0V6M65 0V6M66 0V6M67 0V6M68 0V6M69 0V6M70 0V11M71 0V6M72 0V6M73 0V6M74 0V6M75 0V6M76 0V6M77 0V6M78 0V6M79 0V6M80 0V16M81 0V6M82 0V6M83 0V6M84 0V6M85 0V6M86 0V6M87 0V6M88 0V6M89 0V6M90 0V11M91 0V6M92 0V6M93 0V6M94 0V6M95 0V6M96 0V6M97 0V6M98 0V6M99 0V6M100 0V16M101 0V6M102 0V6M103 0V6M104 0V6"/></svg><span><span data-fact="wrong">104</span> wrong answers, of <span data-fact="total">600</span></span></span>
+    <section class="meas" aria-labelledby="say">
+      <p class="say" id="say"><span data-fact="wrong">104</span> wrong answers, out of <span data-fact="total">600</span></p>
+      <div class="bars" role="img" aria-label="Each answer alone: 84 wrong answers come with no warning, 20 with one. Four answers compared: 77 of the 84 are caught, 7 are missed, 20 come with a warning.">
+        <span class="bl">Each alone</span>
+        <span class="rule"><i class="r" style="--n:84"><em><span data-fact="noWarning">84</span> with no warning<span class="def"> (no error message, 90%+ sure)</span></em></i><i class="g" style="--n:20"><em><span data-fact="warned">20</span> warned</em></i></span>
+        <span class="bl">Four compared</span>
+        <span class="rule two"><i class="r" style="--n:7"><em><span data-fact="missedNoWarning">7</span><span class="wide"> missed</span></em></i><i class="f" style="--n:77"><em><span data-fact="caughtNoWarning">77</span> of <span data-fact="noWarning">84</span> caught</em></i><i class="g" style="--n:20"><em><span data-fact="warned">20</span> warned</em></i></span>
       </div>
-      <p class="cost">The price: <span data-fact="flaggedShare">28%</span> of answers flagged, about half of them right.</p>
+      <p class="cost">Cost: <span data-fact="flaggedShare">28%</span> of answers flagged for checking. About half were right.</p>
     </section>
 
     <div class="cta">
-      <a class="b1" href="#quiz-panel">Now you try<small>6 SQL queries, 1 minute</small></a>
+      <a class="b1" href="#quiz-panel">Spot the wrong answer<small>6 real examples, 1 minute</small></a>
       <a class="b2" href="#method">How it was tested<small>2 Llama models, <span data-fact="total">600</span> answers</small></a>
     </div>
   </div>
@@ -72,7 +72,7 @@
 <main>
 <!-- ======================================================== chapter 1 -->
 <section class="chapter wrap" id="ch1" aria-labelledby="ch1h">
-  <div class="chead"><span class="num" aria-hidden="true">1</span><h2 id="ch1h">Follow that mistake</h2></div>
+  <div class="chead"><h2 id="ch1h">Follow that mistake</h2></div>
   <div class="scrolly" data-story="one">
     <div class="graphic">
       <div class="qcard" id="qcard">
@@ -99,7 +99,7 @@
 
 <!-- ======================================================== chapter 2 -->
 <section class="chapter wrap" id="ch2" aria-labelledby="ch2h">
-  <div class="chead"><span class="num" aria-hidden="true">2</span><h2 id="ch2h">Now all <span data-fact="total">600</span> answers</h2></div>
+  <div class="chead"><h2 id="ch2h">Now all <span data-fact="total">600</span> answers</h2></div>
   <div class="scrolly" data-story="dots">
     <div class="graphic dots" id="dotfield">
       <div class="nodata" hidden id="dots-nodata">Couldn't load the data for the dots. The numbers still hold.</div>
@@ -118,7 +118,7 @@
 
 <!-- ======================================================== chapter 3 -->
 <section class="chapter wrap" id="ch3" aria-labelledby="ch3h">
-  <div class="chead"><span class="num" aria-hidden="true">3</span><h2 id="ch3h">Your turn</h2></div>
+  <div class="chead"><h2 id="ch3h">Your turn</h2></div>
   <div class="panel" id="quiz-panel">
     <div class="pbar"><h3>Six real queries. Three are wrong.</h3><span class="note" id="qprog"></span></div>
     <div class="pbody" id="quiz"><div class="loading">Loading&hellip;</div></div>
@@ -128,7 +128,7 @@
 <!-- ======================================================== chapter 4 -->
 <div class="band">
 <section class="chapter wrap" id="ch4" aria-labelledby="ch4h">
-  <div class="chead"><span class="num" aria-hidden="true">4</span><h2 id="ch4h">What to do about it</h2></div>
+  <div class="chead"><h2 id="ch4h">What to do about it</h2></div>
   <p class="ruleline">Ask more than one way. If the answers disagree, have a person look.</p>
   <ul class="costs">
     <li><b><span data-fact="caught">87</span> of <span data-fact="wrong">104</span></b>mistakes caught</li>
@@ -142,7 +142,7 @@
 
 <!-- ======================================================== chapter 5 -->
 <section class="chapter wrap" id="ch5" aria-labelledby="ch5h">
-  <div class="chead"><span class="num" aria-hidden="true">5</span><h2 id="ch5h">What did not work</h2></div>
+  <div class="chead"><h2 id="ch5h">What did not work</h2></div>
   <dl class="nope">
     <div><dt><span data-fact="fewshotComplexPts">+8</span> pts</dt><dd>Solved examples, on the hardest questions. Not significant (p = <span data-fact="fewshotComplexP">0.42</span>).</dd></div>
     <div><dt><span data-fact="aucConfidence">0.647</span></dt><dd>The AI's own confidence (AUC, 0.5 is a coin flip). Agreement scores <span data-fact="aucAgreement">0.861</span>.</dd></div>

@@ -9,11 +9,8 @@ const SVGNS = "http://www.w3.org/2000/svg";
 export function initOne(scrolly, runs) {
   // The query text comes from the data when it loaded; the HTML already holds the same
   // text, so the chapter reads correctly without it.
-  if (runs) {
-    const ex = Object.fromEntries(exampleRuns(runs).map((r) => [r.v, r]));
-    if (ex.V2) document.getElementById("ex-sql").textContent = ex.V2.sql;
-    if (ex.V2) document.getElementById("ex-gold").textContent = ex.V2.gold;
-  }
+  const ex = runs && exampleRuns(runs).find((r) => r.v === "V2");
+  if (ex) showQuery(document.getElementById("ex-sql"), ex.sql);
   const rows = [...scrolly.querySelectorAll("[data-show]")];
   observeSteps(scrolly, (n) => {
     rows.forEach((r) => {
@@ -23,16 +20,27 @@ export function initOne(scrolly, runs) {
   });
 }
 
+// The part of the query that caused the mistake, marked in red.
+const CAUSE = "JOIN schedule AS T2 ON T1.cinema_id = T2.cinema_id";
+
+function showQuery(pre, sql) {
+  const i = sql.indexOf(CAUSE);
+  if (i < 0) { pre.textContent = sql; return; }
+  const m = document.createElement("mark");
+  m.textContent = CAUSE;
+  pre.replaceChildren(sql.slice(0, i), m, sql.slice(i + CAUSE.length));
+}
+
 /* ---------------------------------------------------------------- chapter 2 */
 const COLS = 30, GAP = 12, R = 4.3, PAD = 8, LABEL = 24;
 
 const LEGENDS = {
-  1: [["lw", "wrong (this question)"], ["", "right"]],
+  1: [["lw", "wrong"], ["", "right"]],
   2: [["lw", "wrong"], ["", "right"]],
-  3: [["lw", "wrong, ran with no error"], ["lh", "wrong, failed with an error"], ["", "right"]],
-  4: [["lw", "wrong"], ["", "right"], ["", "faded: stated confidence under 90%"]],
+  3: [["lw", "wrong, no error"], ["lh", "wrong, error"], ["", "right"]],
+  4: [["lw", "wrong"], ["", "right"], ["ld", "faded: under 90%"]],
   5: [["lw", "wrong"], ["", "right"]],
-  6: [["lg", "mistake caught"], ["lw", "missed, no error"], ["lh", "missed, failed with an error"], ["", "right"]],
+  6: [["lg", "caught"], ["lw", "missed, no error"], ["lh", "missed, error"], ["", "right"]],
 };
 
 export function initDots(scrolly, runs) {
@@ -99,8 +107,8 @@ export function initDots(scrolly, runs) {
     else {
       const f = dots.filter((d) => d.r.flagged).sort(wrongFirst);
       const u = dots.filter((d) => !d.r.flagged).sort(wrongFirst);
-      place([{ label: `Flagged by the check: ${f.length} answers`, items: f },
-             { label: `Not flagged: ${u.length} answers`, items: u }]);
+      place([{ label: `Flagged: ${f.length}`, items: f },
+             { label: `Not flagged: ${u.length}`, items: u }]);
     }
     legend.innerHTML = "";
     (LEGENDS[n] || LEGENDS[1]).forEach(([cls, txt]) => {

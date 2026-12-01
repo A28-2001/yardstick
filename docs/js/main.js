@@ -3,7 +3,7 @@
 // dot field, quiz, explorer and console show a short notice instead.
 
 import { computeFacts, STATIC_FACTS } from "./facts.js";
-import { parallax } from "./scroll.js";
+import { parallax, revealResult } from "./scroll.js";
 import { initOne, initDots } from "./story.js";
 import { initQuiz } from "./quiz.js";
 import { initExplorer, initConsole } from "./explorer.js";
@@ -37,6 +37,7 @@ async function load() {
 }
 
 parallax();
+revealResult();
 const runs = await load();
 if (runs) fillFacts(runs);
 initOne(document.querySelector('[data-story="one"]'), runs);

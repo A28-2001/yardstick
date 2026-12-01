@@ -32,7 +32,7 @@ strict, and newer frontier models were not tested; both are covered below.
 - **[Claims and sources](CLAIMS.md)**: every headline number and the file or script that
   produces it
 
-By Aakash Mehta, AI implementation engineer ·
+By Aakash Mehta, AI deployment strategist ·
 [LinkedIn](https://www.linkedin.com/in/aakash-mehta-4050491ba/)
 
 > **Status: complete.** All 600 answers generated, run and scored, with 0 extraction

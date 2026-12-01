@@ -16,6 +16,11 @@
   --band:#17191c; --band-ink:#eeede8; --band-mid:#b9bcc0;
   --serif:"Source Serif 4",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  /* display sizes: page headline, the four answers, one-line statements. The first two
+     follow window height too, so the first screen fits short windows. */
+  --d1:clamp(1.55rem,min(4.4vw,7vh),3.1rem);
+  --d2:clamp(1.2rem,min(6vw,10.4vh),5rem);
+  --t0:clamp(1.2rem,.95rem + 1.1vw,1.75rem);
   /* four text sizes */
   --t1:clamp(1.35rem,.8rem + 2.6vw,2.75rem);   /* headlines and big numbers */
   --t2:clamp(.9rem,.8rem + .55vw,1.2rem);       /* ledes, card questions */

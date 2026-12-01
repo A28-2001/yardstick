@@ -28,10 +28,10 @@ export function initExplorer(runs) {
 
   function vcard(v) {
     const card = document.getElementById("vcard"), say = document.getElementById("vsay");
-    card.innerHTML = ""; say.innerHTML = "";
+    card.innerHTML = ""; say.textContent = "";
     if (!v) {
-      const best = stats("V3"), worst = stats("V1");
-      say.textContent = `Showing all ${runs.length} answers. Pick a setup to see it on its own. The most accurate setup (V3, ${Math.round(best.acc * 100)}% correct) had ${best.silent} of its ${best.wrong} mistakes run without any error. The least accurate (V1, ${Math.round(worst.acc * 100)}% correct) had ${worst.silent} of ${worst.wrong}.`;
+      const best = stats("V3");
+      say.textContent = `Most accurate: V3, ${Math.round(best.acc * 100)}% right. ${best.silent} of its ${best.wrong} mistakes ran with no error.`;
       return;
     }
     const s = stats(v), meta = VMETA[v];
@@ -43,7 +43,6 @@ export function initExplorer(runs) {
         const vv = el("span", "v", val); if (small) vv.appendChild(el("small", null, small));
         d.appendChild(vv); card.appendChild(d);
       });
-    say.innerHTML = `<b>${v}</b> is the ${meta.m} model with ${meta.p}. It answered ${Math.round(s.acc * 100)}% correctly. Of the ${s.wrong} it got wrong, <b>${s.silent} gave no error at all</b>. The table is filtered to this setup.`;
   }
 
   // One source of truth: the dropdown and the chips both write F.v, then both redraw.
@@ -79,7 +78,7 @@ export function initExplorer(runs) {
     group("Setup", "v", ["V1", "V2", "V3", "V4"], ["V1 8B", "V2 8B + examples", "V3 70B", "V4 70B + examples"]);
     group("Difficulty", "t", ["simple", "moderate", "complex"]);
     group("Outcome", "o", ["correct", "silent", "loud"], ["correct", "wrong, no error", "wrong, error"]);
-    const clear = el("button", "tog", "reset"); clear.type = "button"; clear.style.marginLeft = "auto";
+    const clear = el("button", "tog reset", "reset"); clear.type = "button";
     clear.onclick = () => { F.v.clear(); F.t.clear(); F.o.clear(); host.querySelectorAll(".tog").forEach((b) => b.setAttribute("aria-pressed", "false")); syncVariant(); draw(); };
     host.appendChild(clear);
     document.getElementById("vpick").onchange = (e) => { F.v.clear(); if (e.target.value) F.v.add(e.target.value); syncVariant(); draw(); };
@@ -156,7 +155,7 @@ export function initConsole(runs) {
     out.innerHTML = "";
     out.appendChild(el("div", "okline", res.total + (res.total === 1 ? " row" : " rows") + (res.rows.length < res.total ? ", showing " + res.rows.length : "")));
     if (!res.rows.length) return;
-    const wrap = el("div", "scroll"); wrap.style.marginTop = ".6rem";
+    const wrap = el("div", "scroll");
     const tb = el("table"), th = el("thead"), htr = el("tr");
     res.cols.forEach((c) => htr.appendChild(el("th", null, c)));
     th.appendChild(htr); tb.appendChild(th);
@@ -170,7 +169,7 @@ export function initConsole(runs) {
   }
   function execute() {
     errHost.innerHTML = ""; out.innerHTML = "";
-    if (!runs) { errHost.appendChild(el("div", "err", "Couldn't load the data, so there is nothing to query.")); return; }
+    if (!runs) { errHost.appendChild(el("div", "err", "Couldn't load the data.")); return; }
     const text = box.value.trim().replace(/;+\s*$/, "");
     if (!text) return;
     try { show(runQuery(text, runs)); } catch (e) { errHost.appendChild(el("div", "err", e.message)); }

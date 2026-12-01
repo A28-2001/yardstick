@@ -12,20 +12,33 @@ const all = { ...facts, ...STATIC_FACTS };
 test("facts computed from runs.json equal the verified values", () => {
   assert.deepEqual(facts, {
     total: 600, questions: 150, wrong: 104, silent: 93, loud: 11, confidentAll: 581,
-    noWarning: 84, noWarningShare: "81%", caughtNoWarning: 77,
+    noWarning: 84, noWarningShare: "81%", caughtNoWarning: 77, missedNoWarning: 7, warned: 20,
     flaggedRuns: 168, flaggedShare: "28%", flaggedQuestions: 42,
     caught: 87, missed: 17, missedLoud: 9, missedSilent: 8, falseAlarms: 81,
     projectionNoWarning: 11, strictNoWarning: 73, strictWrong: 93, strictShare: "78%",
+    exV1: "100%", exV2: "95%", exV3: "100%", exV4: "90%",
   });
 });
 
-test("first-screen example matches the data", () => {
+test("first-screen example: exactly one wrong answer, with no error and 90% or more", () => {
   const ex = Object.fromEntries(exampleRuns(runs).map((r) => [r.v, r]));
-  assert.equal(ex.V2.ok, false);
-  assert.equal(ex.V2.ran, true);
-  assert.equal(ex.V2.conf, 0.9);
-  assert.ok(ex.V3.ok && ex.V4.ok);
+  assert.deepEqual(Object.values(ex).filter((r) => !r.ok).map((r) => r.v), ["V2"]);
+  assert.ok(ex.V2.silent && ex.V2.conf >= 0.9 && ex.V2.err !== "wrong_projection");
   assert.ok(Object.values(ex).every((r) => r.flagged));
+  // the line "A right answer said 90%" and the marked part of the query
+  assert.ok(ex.V4.ok && ex.V4.conf < ex.V2.conf);
+  assert.ok(ex.V2.sql.includes("JOIN schedule AS T2 ON T1.cinema_id = T2.cinema_id"));
+});
+
+test('"about half" of flagged answers were right', () => {
+  const share = facts.falseAlarms / facts.flaggedRuns;
+  assert.ok(share > 0.45 && share < 0.55, String(share));
+});
+
+test("the yardstick is drawn to the data", () => {
+  const m = read("docs/index.html").match(/--caught:(\d+);--nowarn:(\d+);--wrong:(\d+)/);
+  assert.deepEqual(m.slice(1).map(Number), [facts.caughtNoWarning, facts.noWarning, facts.wrong]);
+  assert.equal(facts.caughtNoWarning + facts.missedNoWarning + facts.warned, facts.wrong);
 });
 
 test("every fact appears in CLAIMS.md", () => {

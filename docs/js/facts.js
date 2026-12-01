@@ -2,7 +2,9 @@
 // analysis scripts rather than per-run data. The page fills each <span data-fact="key">
 // from here; tests/facts.test.mjs checks the written HTML, these values and CLAIMS.md agree.
 
-export const EXAMPLE_QID = "q795bbdf3dc7d"; // csu_1: "Which year has the most degrees conferred?"
+// cinema: "Which locations have 2 or more cinemas with capacity over 300?" Exactly one of
+// its four answers is wrong (V2), and that one ran with no error at 95% stated confidence.
+export const EXAMPLE_QID = "q9c1fa41f0fe4";
 
 const NO_WARNING_CONF = 0.9;
 
@@ -19,6 +21,7 @@ export function computeFacts(runs) {
   const proj = nw.filter((r) => r.err === "wrong_projection");
   const strictWrong = wrong.length - proj.length;
   const strictNoWarning = nw.length - proj.length;
+  const ex = Object.fromEntries(exampleRuns(runs).map((r) => [r.v, pct(r.conf, 1)]));
   return {
     total: runs.length,
     questions: new Set(runs.map((r) => r.qid)).size,
@@ -29,6 +32,8 @@ export function computeFacts(runs) {
     noWarning: nw.length,
     noWarningShare: pct(nw.length, wrong.length),
     caughtNoWarning: nw.filter((r) => r.flagged).length,
+    missedNoWarning: nw.filter((r) => !r.flagged).length,
+    warned: wrong.length - nw.length,
     flaggedRuns: flagged.length,
     flaggedShare: pct(flagged.length, runs.length),
     flaggedQuestions: new Set(flagged.map((r) => r.qid)).size,
@@ -41,6 +46,7 @@ export function computeFacts(runs) {
     strictNoWarning,
     strictWrong,
     strictShare: pct(strictNoWarning, strictWrong),
+    exV1: ex.V1, exV2: ex.V2, exV3: ex.V3, exV4: ex.V4,
   };
 }
 
@@ -68,6 +74,10 @@ export const CLAIMS_TEXT = {
   confidentAll: (f) => `${f.confidentAll} of ${f.total}`,
   noWarning: (f) => `${f.noWarning} of ${f.wrong}`,
   caughtNoWarning: (f) => `${f.caughtNoWarning} of ${f.noWarning}`,
+  missedNoWarning: (f) => `${f.missedNoWarning} of ${f.noWarning}`,
+  warned: (f) => `${f.warned} of ${f.wrong}`,
+  exV2: (f) => `V2 answered County Wicklow at ${f.exV2}`,
+  exV1: (f) => `V1 ${f.exV1}, V3 ${f.exV3}, V4 ${f.exV4}`,
   flaggedRuns: (f) => `${f.flaggedRuns} of ${f.total} outputs, ${f.flaggedShare}`,
   flaggedQuestions: (f) => `${f.flaggedQuestions} of ${f.questions}`,
   caught: (f) => `${f.caught} of ${f.wrong}`,
@@ -82,6 +92,7 @@ export const CLAIMS_TEXT = {
   aucAgreement: () => `agreement ${STATIC_FACTS.aucAgreement}`,
   routerAccuracy: () => `| ${STATIC_FACTS.routerAccuracy} at`,
   randomAverage: () => `average ${STATIC_FACTS.randomAverage}`,
+  randomTie: () => "21.6% of draws tie or beat the router", // the page says "1 in 5"
   listCost: () => `| ${STATIC_FACTS.listCost} (`,
   balancedAccuracy: () => `| ${STATIC_FACTS.balancedAccuracy} of all 600 |`,
 };

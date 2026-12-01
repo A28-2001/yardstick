@@ -33,7 +33,9 @@ Sources:
 | Mistakes with no warning: ran without an error and stated confidence at least 90% | 84 of 104 (81%, "4 in 5") | `runs.json`, `docs/js/facts.js` |
 | All answers with stated confidence at least 90% | 581 of 600 | `runs.json`, `docs/js/facts.js` |
 | No-warning mistakes that are only a wrong column (right information, extra or missing column) | 11 of 84; without them, 73 of 93 (78%) | `runs.json` (`err` = `wrong_projection`), `docs/js/facts.js` |
-| Example on the first screen (csu_1, `q795bbdf3dc7d`, "Which year has the most degrees conferred?") | V2 returned 2002, ran without error, confidence 0.9; V1, V3 and V4 returned 2004 (V1 scored wrong for an extra column); gold 2004 | `runs.json`, re-executed on `databases/csu_1/csu_1.sqlite` |
+| Wrong answers that did give a warning: an error, or stated confidence under 90% | 20 of 104 (11 failed with an error; 9 ran, stated under 90%) | `runs.json`, `docs/js/facts.js` |
+| Example on the first screen (cinema, `q9c1fa41f0fe4`, "Which locations have 2 or more cinemas with capacity over 300?") | V2 answered County Wicklow at 95% stated confidence, with no error; V1, V3 and V4 answered County Clare and are right (stated V1 100%, V3 100%, V4 90%); gold County Clare | `runs.json`, re-executed on `databases/cinema/cinema.sqlite` |
+| Why that answer is wrong | Wicklow has 1 cinema over 300 (Codling, 1,100); V2's query joins the film schedule, where Codling has 3 rows, so it is counted 3 times. Clare has 2 (Mount Callan 908, Glenmore 305) | re-executed on `databases/cinema/cinema.sqlite` |
 
 ## The cross-check
 
@@ -46,7 +48,7 @@ return the same rows.
 | Mistakes caught | 87 of 104 (84%) | `analyze_supplementary.py` §2 |
 | Correct outputs flagged (false alarms) | 81 of 496 (16%) | `analyze_supplementary.py` §2 |
 | Mistakes in unflagged questions | 17 of 104 (9 of them failed with an error; 8 silent) | `analyze_supplementary.py` §2, `docs/js/facts.js` |
-| No-warning mistakes caught | 77 of 84 (92%, "about 9 in 10") | `runs.json` (`flagged`), `docs/js/facts.js` |
+| No-warning mistakes caught | 77 of 84 (92%, "about 9 in 10"); 7 of 84 missed | `runs.json` (`flagged`), `docs/js/facts.js` |
 | Flagged outputs that were actually correct | 81 of 168 (48%, "about half") | `runs.json` (`flagged`), `docs/js/facts.js` |
 | Judged correctly on a balanced mix | 84% of all 600 | `analyze_supplementary.py` §2 |
 | Predicting correctness, AUC | agreement 0.861, stated confidence 0.647; gap 0.215, 95% CI [0.12, 0.30] | `analyze_supplementary.py` §3, `scripts/analyze_calibration.py` |

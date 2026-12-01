@@ -13,13 +13,14 @@ the real database and its rows compared with the human answer's.
 - **84 of the 104 wrong answers came with no warning.** The query ran without an error and
   the model rated its own confidence 90% or higher.
 - **Comparing the four answers to each question caught 77 of those 84.** When the answers
-  disagree, a person looks. The cost: 28% of answers (168 of 600) went to a person, and 81
-  of those were actually right.
+  disagree, the question is flagged for a person. The cost: 28% of answers (168 of 600) were
+  flagged, and 81 of those were actually right.
 
-**One real example.** Asked *which year had the most degrees awarded?*, the small model
-counted how many campuses reported each year instead of adding up the degrees. Its query
-ran with no error, returned 2002, and it said it was 90% sure. The right answer is 2004.
-The other three answers said 2004, so the check flagged the question.
+**One real example.** Asked *which locations have 2 or more cinemas with capacity over 300?*,
+the small model answered County Wicklow. Wicklow has one such cinema; the query counted it
+three times, once per film on its schedule. It ran with no error, and the model said it was
+95% sure. The right answer is County Clare. The other three answers said Clare, so the check
+flagged the question.
 
 The hypotheses and statistical tests were committed to Git before the full run. Scoring is
 strict, and newer frontier models were not tested; both are covered below.
@@ -152,7 +153,7 @@ is a real production problem. (In practice: 0 extraction failures across all 600
 
 ### Execution safety
 
-Generated SQL is untrusted input. Every query ran against a **read-only copy** of the
+Generated SQL is untrusted input. Every query was run against a **read-only copy** of the
 database (`file:...?mode=ro`, `chmod 0444`), with a **30-second timeout** and a
 **10,000-row cap**. The cap fired twice, on one V1 query and one V2 query.
 

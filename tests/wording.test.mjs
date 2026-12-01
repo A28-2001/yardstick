@@ -11,7 +11,8 @@ const DASH_FILES = [...pages, "README.md", "CLAIMS.md", "scripts/make_figures.py
 // Overstatements found in the November 2026 fact pass. CLAIMS.md is excluded here
 // because its audit note quotes them.
 const BANNED = ["plausible", "believable", "most people", "simple fix", "simple check",
-  "never need a human", "asking 4 times", "1 in 750"];
+  "never need a human", "asking 4 times", "1 in 750", "before any data", "every query ran",
+  "went to a person"];
 
 test("no em or en dashes in public text", () => {
   for (const f of DASH_FILES) {

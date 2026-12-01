@@ -1,6 +1,7 @@
 // Scroll behaviour. Normal scrolling throughout: nothing here intercepts or changes
-// the scroll, it only reacts to it. At most two depth layers per screen (the ghost
-// card on the first screen, the faint chapter number behind each chapter opening).
+// the scroll, it only reacts to it. At most two depth layers per screen (the
+// headline and the odd answer on the first screen, the faint chapter number behind each
+// chapter opening).
 
 export const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -30,16 +31,16 @@ export function observeSteps(scrolly, onStep) {
 
 export function parallax() {
   if (reducedMotion()) return;
-  const ghost = document.querySelector(".ghost");
+  const title = document.querySelector(".hero h1"), odd = document.querySelector(".answers .odd b");
   const nums = [...document.querySelectorAll(".chead .num")];
   let queued = false;
   const frame = () => {
     queued = false;
     const y = scrollY, vh = innerHeight;
-    if (ghost && y < vh * 1.2) ghost.style.transform = `translate3d(0, ${y * -0.22}px, 0)`;
+    if (y < vh * 1.2) { title.style.translate = `0 ${y * 0.1}px`; odd.style.translate = `0 ${y * 0.07}px`; }
     for (const n of nums) {
       const top = n.parentElement.getBoundingClientRect().top;
-      if (top < vh * 1.3 && top > -vh) n.style.transform = `translate3d(0, ${(top - vh / 2) * 0.18}px, 0)`;
+      if (top < vh * 1.3 && top > -vh) n.style.transform = `translate3d(0, ${Math.min(0, (top - vh / 2) * 0.18)}px, 0)`; // never down over the heading
     }
   };
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(frame); } }, { passive: true });
